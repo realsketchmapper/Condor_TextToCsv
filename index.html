@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Data Parser</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Survey Data Parser</h1>
+        <p class="subtitle">Convert survey line data to CSV with automated F-codes</p>
+        
+        <div class="info-section">
+            <h3>📋 How it works:</h3>
+            <ul>
+                <li>Upload a text file with survey line data (NAME, X, Y, DEPTH format)</li>
+                <li>Automatically skips empty survey lines (like "Sewer/drain-1")</li>
+                <li>Converts depths from meters to feet (absolute values)</li>
+                <li>Generates F-codes: "UNK B [inches]" for first point, "UNK [inches]" for middle points, "UNK E [inches]" for last point</li>
+                <li>Exports results as CSV: Name, X, Y, Z, Fcode</li>
+                <li><strong>NEW:</strong> Export as Shapefile with line geometries and averaged depth attributes</li>
+            </ul>
+        </div>
+
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <h3>Click here or drag & drop your survey data file</h3>
+            <p>Supported formats: .txt</p>
+        </div>
+        
+        <input type="file" id="fileInput" accept=".txt" />
+        
+        <div style="text-align: center;">
+            <button class="button" id="processBtn" disabled>🔄 Process Data</button>
+            <button class="button" id="downloadBtn" disabled>📥 Download CSV</button>
+            <button class="button" id="downloadShpBtn" disabled>🗺️ Download Shapefile</button>
+        </div>
+        
+        <div id="results" class="results" style="display: none;">
+            <h3>📈 Processing Results</h3>
+            <div id="stats" class="stats"></div>
+            <div id="preview" class="preview"></div>
+        </div>
+        
+        <div id="messages"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="js/dataParser.js"></script>
+    <script src="js/shapefileGenerator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

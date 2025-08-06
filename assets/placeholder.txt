@@ -1,0 +1,2 @@
+This folder contains application assets like favicon.ico and other static files.
+For now, this is a placeholder. You can add your own favicon.ico file here. 
